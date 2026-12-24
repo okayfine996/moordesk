@@ -1,0 +1,105 @@
+/* Drawn devices. Everything inside .cq > * is in em, and 1em is 1% of the drawing's width. */
+.cq{container-type:inline-size;position:relative;overflow:hidden}
+.cq>*{font-size:1cqw;line-height:1.3}
+.art{position:relative;container-type:inline-size;aspect-ratio:100/115;isolation:isolate}
+.monitor{position:absolute;right:0;top:0;width:94%;padding:1.3%;border-radius:2.2cqw;background:#061A1F;box-shadow:0 0 0 1px #ffffff1f,0 3cqw 6cqw #0006}
+.monitor::before,.monitor::after{content:"";position:absolute;left:50%;translate:-50%;background:#0a252b;z-index:-1}
+.monitor::before{top:100%;width:20%;height:14%}
+.monitor::after{top:113%;width:36%;height:3%;border-radius:9px}
+.monitor .cq{border-radius:1.2cqw;aspect-ratio:16/9}
+.cable{position:absolute;z-index:-1;inset:0;width:100%;height:100%;overflow:visible}
+.cable path{fill:none;stroke:#FFB23E;stroke-width:1.7;stroke-linecap:round}
+.ipad{position:absolute;left:4%;bottom:0;width:74%;padding:2%;border-radius:4cqw;background:#030d10;box-shadow:0 0 0 .35cqw #3c5a60,0 2.5cqw 5cqw #0007}
+.ipad .cq{border-radius:2.2cqw;aspect-ratio:4/3;background:#061A1F}
+.phone{padding:2.6%;border-radius:15%/7.2%;background:#030d10;box-shadow:0 0 0 2px #3c5a60,0 24px 50px #0004}
+.phone .cq{aspect-ratio:9/19.3;border-radius:13%/6.2%}
+
+/* The computer's desktop */
+.desk{position:absolute;inset:0;background:url(harbor.svg) center/cover;color:#16282c;font-family:system-ui,-apple-system,"PingFang SC",sans-serif}
+.desk>i{position:absolute;font-style:normal}
+.menu{inset:0 0 auto;height:2.3em;background:#ffffff38;color:#fff;padding:0 1.2em;display:flex;align-items:center;gap:1.3em}
+.menu b,.menu span{font-size:1.15em}.menu span:last-child{margin-left:auto}
+.dock{left:50%;bottom:1em;translate:-50%;background:#ffffff4d;border-radius:1.5em;padding:.6em;display:flex;gap:.6em}
+.dock u{width:3.5em;height:3.5em;border-radius:.85em}
+[data-os=pc]>.menu{display:none}
+[data-os=pc]>.dock{left:0;right:0;bottom:0;translate:none;border-radius:0;justify-content:center;background:#f1f5f7e0;padding:.45em}
+[data-os=pc]>.dock u{border-radius:.5em;width:2.9em;height:2.9em}
+.win{border-radius:1em;overflow:hidden;box-shadow:0 1.4em 3.4em #0007;transition:.35s cubic-bezier(.3,.8,.3,1);display:flex;flex-direction:column}
+[data-os=pc] .win{border-radius:.6em}
+.bar{height:2.6em;flex:none;display:flex;align-items:center;gap:.55em;padding:0 1em;background:#ffffff1a}
+.bar u{width:.95em;height:.95em;border-radius:50%;background:#ff6a5e}.bar u+u{background:#f7bf4f}.bar u+u+u{background:#5ec95a}
+.bar b{font-size:1.2em;font-weight:600;margin-left:.6em}
+[data-os=pc] .bar u{order:2;border-radius:0;height:.18em;background:currentColor;opacity:.6}[data-os=pc] .bar b{margin:0 auto 0 0}
+.code{left:9%;top:13%;width:47%;height:58%;background:#17232b;color:#dfe8e8}
+.code pre{margin:0;padding:1.2em 1.4em;font:1.35em/1.75 ui-monospace,Menlo,Consolas,monospace;overflow:hidden}
+.code s{text-decoration:none;color:#ffbe62}.code em{font-style:normal;color:#8ecbc3}
+.text{left:50%;top:29%;width:40%;height:48%;background:#fffdf7}
+.text .bar{background:#0b31380d}
+.text p{font-size:1.9em;line-height:1.5;padding:.8em 1em;overflow-wrap:anywhere;white-space:pre-wrap;max-width:none}
+.text h5{margin:0;padding:.9em .85em 0;font-size:2.3em;font-family:var(--round)}.text h5+p{padding-top:.35em}
+.caret::after{content:"";display:inline-block;width:.09em;height:1.15em;background:#e08a00;vertical-align:-.2em;margin-left:.06em;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+[data-fx=all] .code{left:7%;top:24%;width:41%;height:50%}[data-fx=all] .text{left:52%;top:24%;width:41%;height:50%}
+[data-fx=show] .code{left:-45%}[data-fx=show] .text{left:98%}
+[data-fx=full] .text{inset:0;width:100%;height:100%;border-radius:0;z-index:2}
+[data-fx=min] .text{left:46%;top:92%;width:8%;height:6%;opacity:0}
+[data-fx=snap] .text{left:0;top:0;width:50%;height:94%;border-radius:0}
+.arrow{width:1.7em;left:70%;top:62%;z-index:3;filter:drop-shadow(0 .1em .2em #0008)}
+.arrow svg{display:block;width:100%}
+
+/* The deck of keys */
+.deck{position:absolute;inset:0;padding:1.6em;display:flex;flex-direction:column;gap:1.1em;color:#F4EEDF}
+.title{display:flex;align-items:center;gap:.9em;height:5.2em;flex:none}
+.title>span:nth-child(2){font-size:2em;font-weight:500;margin-right:auto}
+.ic{display:grid;place-items:center}.ic svg{width:1.4em;height:1.4em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.title .ic{width:5.2em;height:5.2em;border-radius:1.5em;background:#12323A}.title .ic svg{width:2.3em;height:2.3em}
+.title .ic:first-child{width:auto;background:none;color:#FFB23E}.title .end{background:#3A2326;color:#FFC2B8}
+.keys{display:flex;flex-direction:column;gap:.7em;flex:1.45}
+.keys div{display:flex;gap:.7em;flex:1}.keys div:first-child{flex:.72}
+.keys button{flex:var(--u,1) 1 0;background:#1A3F47;border-radius:.95em;font-family:var(--round);font-weight:600;line-height:1;color:#F4EEDF;touch-action:manipulation}
+.keys button>span{font-size:1.9em;pointer-events:none}.keys button[data-k=mod]{background:#12323A}.keys button[data-k=mod]>span{font-size:1.45em;color:#A9BDBE}
+.keys button:hover{background:#24515a}.keys button:active,.keys button.hit{background:#FFB23E;color:#2B1B00}
+.pad{flex:1;width:56%;align-self:center;background:#0E2B31;border:.12em solid #24474F;border-radius:1.8em}
+
+/* The phone's two pages: em is 1% of the phone's width here */
+.scr{position:absolute;inset:0;padding:15em 4.5em 4em;font-family:system-ui,-apple-system,"PingFang SC",sans-serif}
+.home{background:#F6F3EB;color:#0B3138}
+.home h4{font-size:9em;margin:0 0 .45em;letter-spacing:-.02em}
+.home .shot,.sess .shot{position:relative;overflow:hidden;container-type:inline-size;aspect-ratio:16/10}
+.shot .desk{font-size:1cqw}
+.tile{background:#fff;border:.25em solid #0b31381a;border-radius:6em;padding:2.8em;margin-bottom:3.6em}
+.tile .shot{border-radius:3.8em}
+.tile .n{display:flex;align-items:center;justify-content:space-between;padding:2.6em 1.4em}
+.tile .n b{font-size:5.4em;display:block}.tile .n small{font-size:3.7em;color:#55696B}.tile>span em,.n em{font:600 3.6em system-ui;color:#1C7A50}
+.tile .b{display:flex;gap:2.6em}.tile .b u{flex:1;text-align:center;text-decoration:none;border-radius:3.4em;padding:2.6em 0;background:#0b313814}.tile .b u span{font-size:4.4em;font-weight:600}.tile .b u:first-child{background:#FFB23E}
+.tile.s{display:flex;gap:3em;align-items:center}.tile.s .shot{width:29%;border-radius:2.6em}.tile.s>span b{font-size:4.6em;display:block}
+.sess{background:#061A1F;color:#F4EEDF;display:flex;flex-direction:column;gap:2.8em;padding-inline:0}
+.sess>*{margin-inline:4em}.sess>.shot{margin:0}
+.sess .h{display:flex;justify-content:space-between;align-items:center}.sess .h b{font-size:4.8em}.sess .h span{font-size:4.1em;font-weight:600;background:#3A2326;color:#FFC2B8;padding:.65em 1em;border-radius:.9em}
+.sess .m{flex:1;display:flex;gap:2.6em}.sess .m div{flex:1;background:#0E2B31;border:.25em solid #24474F;border-radius:5em;display:grid;place-content:center;text-align:center;padding:5em}.sess .m div b{font-size:4.2em}.sess .m div small{font-size:3.5em;color:#A9BDBE;margin-top:.5em}
+.sess .m div+div{flex:none;width:12em;padding:0}
+.sess .b{display:flex;gap:2.6em}.sess .b u{flex:1;background:#1A3F47;border-radius:3.8em;text-align:center;text-decoration:none;padding:3.8em 0}.sess .b span{font-size:4em;font-weight:600}
+.tabs{display:flex;background:#ffffff1a;border-radius:8em;padding:1em}.tabs span{flex:1;display:grid;justify-items:center;padding:2em 0;border-radius:7em}.tabs span:first-child{background:#ffffff24;color:#FFB23E}.tabs svg{width:5.4em;height:5.4em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.tabs small{font-size:3em;font-weight:600;margin-top:.3em}
+
+/* The demo */
+.stage{position:relative;overflow:hidden;border-radius:22px;aspect-ratio:16/10;max-height:86vh;width:100%;background:#061A1F;box-shadow:0 0 0 8px #061A1F,0 0 0 9px #3c5a60;user-select:none;-webkit-user-select:none}
+.stage>.cq{position:absolute;height:100%;min-width:100%;aspect-ratio:16/10;left:50%;top:50%;translate:-50% -50%}
+.stage .deck{inset:auto 0 0;height:46%;background:#061a1fe8;padding:1.2em;font-size:clamp(4px,1cqw,12px)}
+#demoKeys{container-type:inline-size;position:absolute;inset:0;pointer-events:none}#demoKeys .deck{pointer-events:auto}
+.glass{position:absolute;display:flex;align-items:center;color:#F4EEDF;border-radius:30px;background:#061a1f73;backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);box-shadow:inset 0 0 0 1px #ffffff2e}
+.strip{height:60px}
+.strip button,.knob{text-shadow:0 0 3px #000b}
+.strip button{flex:none;height:52px;border-radius:26px;display:grid;place-content:center;justify-items:center;gap:1px;font-size:11px;font-weight:600}
+.strip svg,.knob svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.strip [aria-pressed=true]{color:#FFB23E;background:#061a1f8c}
+.strip .end{height:44px;border-radius:14px;margin:0 10px;background:#8c1a1a80;color:#FFC2B8}
+.knob{position:absolute;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#F4EEDF;touch-action:none;cursor:grab}
+.knob:active{cursor:grabbing}
+.panel{position:absolute;padding:12px;border-radius:22px;background:#0E2B31;border:1px solid #24474F;color:#F4EEDF;box-shadow:0 6px 20px #0006;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.panel button{min-height:64px;border-radius:14px;background:#1A3F47;padding:8px 12px;text-align:left;font-size:15px;font-weight:600}
+.panel button:hover{background:#24515a}.panel button[aria-pressed=true]{background:#FFB23E;color:#2B1B00}
+.panel small{display:block;font-size:13px;font-weight:500;opacity:.75}
+.meter{position:absolute;right:12px;top:12px;padding:8px 10px;border-radius:8px;background:#000c;color:#fff;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;display:grid;grid-template-columns:auto auto;gap:0 18px;pointer-events:none}
+.meter span:nth-child(even){text-align:right}
+.left{position:absolute;inset:0;background:#061a1fd9;display:grid;place-content:center;justify-items:center;gap:16px;color:#F4EEDF}
+@media(max-width:620px){.stage{aspect-ratio:4/5}.stage .deck{height:36%;font-size:4.2px}}

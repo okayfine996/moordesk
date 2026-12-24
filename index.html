@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moordesk</title>
+<meta name="description" content="See and control your Mac or PC from an iPhone or iPad. Plug in a monitor and the computer fills it.">
+<meta property="og:title" content="Moordesk">
+<meta property="og:description" content="Your desk, moored to any screen.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B3138">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="page.css">
+<link rel="stylesheet" href="devices.css">
+</head>
+<body>
+<a class="skip" href="#main" data-zh="跳到正文">Skip to content</a>
+
+<header class="band top">
+  <nav aria-label="Moordesk">
+    <a class="lockup" href="#main"><svg viewBox="0 0 74 64" aria-hidden="true"><rect width="16" height="64" rx="8"/><rect x="58" width="16" height="64" rx="8"/><path d="M8 8C19 32 27 42 37 42S55 32 66 8"/></svg>Moordesk</a>
+    <a class="opt" href="#controls" data-zh="操作">Controls</a>
+    <a class="opt" href="#mac-pc" data-zh="Mac 与 PC">Mac and PC</a>
+    <a class="opt" href="#connect" data-zh="怎么连接">Connect</a>
+    <a class="opt" href="#questions" data-zh="常见问题">Questions</a>
+    <button id="lang" type="button" lang="zh-Hans">中文</button>
+  </nav>
+</header>
+
+<main id="main">
+<section class="band hero">
+  <div class="wrap">
+    <div class="say">
+      <h1 data-zh="把你的桌面，&lt;br>停泊到任何屏幕。">Your desk, moored to any screen.</h1>
+      <p data-zh="用 iPhone 或 iPad 查看并控制你的 Mac 或 PC。接上显示器，电脑画面就会铺满它，手里的设备则变成键盘和触控板。">See and control your Mac or PC from an iPhone or iPad. Plug in a monitor and the computer fills it, while the device in your hands becomes the keyboard and trackpad.</p>
+      <p class="go"><a class="main" href="#get" data-zh="获取 Moordesk">Get Moordesk</a><a class="quiet" href="#controls" data-zh="在网页上试试">Try the controls</a></p>
+      <p class="small" data-zh="电脑上不用装别的软件。">Nothing to install on the computer.</p>
+    </div>
+    <div class="art">
+      <div class="monitor"><div class="cq" id="heroDesk"></div></div>
+      <svg class="cable" viewBox="0 0 100 115" aria-hidden="true"><path d="M86 48C100 66 102 92 77 88"/></svg>
+      <div class="ipad"><div class="cq" id="heroDeck"></div></div>
+    </div>
+    <p class="note" data-zh="可以点 iPad 上的按键，字会打到显示器里。画面为按 App 界面绘制的示意。">Press the keys on the iPad and they type on the monitor. Pictures on this page are drawn from the app’s own interface.</p>
+  </div>
+</section>
+
+<section class="band ways">
+  <div class="wrap">
+    <h2 data-zh="有没有显示器，都能用">With a monitor, or without one</h2>
+    <div class="two">
+      <div class="phones" aria-hidden="true">
+        <div class="phone"><div class="cq" id="phoneHome"></div></div>
+        <div class="phone"><div class="cq" id="phoneSession"></div></div>
+      </div>
+      <dl>
+        <dt data-zh="只带手机">Just the phone</dt>
+        <dd data-zh="竖着拿，上面是电脑画面，下面是触控板、滚动条和左右键。拖动有单独的按钮，一根手指就够。">Held upright, the computer is on top and a trackpad, a scroll strip and mouse buttons are below. Dragging has its own button, so one finger is enough.</dd>
+        <dt data-zh="接上显示器">Plugged into a monitor</dt>
+        <dd data-zh="画面按显示器自己的分辨率铺满，Mac 支持时使用 HiDPI。">The picture fills it at the monitor’s own resolution, in HiDPI where the Mac supports it.</dd>
+        <dt data-zh="iPad 当键盘">iPad as the keyboard</dt>
+        <dd data-zh="按键位置和 MacBook 一样，下方居中是触控板。也可以收起触控板，让键盘占满。">Keys sit where they do on a MacBook, with the trackpad centred below. Hide the trackpad and the keys take the whole screen.</dd>
+        <dt data-zh="用自己的键盘鼠标">Your own keyboard and mouse</dt>
+        <dd data-zh="外接键盘和鼠标照常使用，还能自定义快捷键和按键映射。">Hardware keyboards and mice work too, with your own shortcuts and key mappings.</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="band try" id="controls">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-zh="控制栏收成一个按钮，&lt;br>想放哪就放哪">The controls fold into one button you can put anywhere</h2>
+      <p data-zh="拖动圆形按钮，点一下展开，再点一下收起。快捷键会真的作用在下面的桌面上，调试面板里的数字是示例。">Drag the round button. Tap to open it, tap again to fold it away. The shortcuts act on the desktop below. Figures in the debug panel are examples.</p>
+      <div class="seg" role="group" aria-label="Computer"><button type="button" data-os="mac" aria-pressed="true">Mac</button><button type="button" data-os="pc" aria-pressed="false">PC</button></div>
+    </div>
+    <div class="stage" id="stage"><div class="cq" id="demoDesk"></div><div id="demoKeys"></div><div id="bar"></div></div>
+  </div>
+</section>
+
+<section class="band" id="mac-pc">
+  <div class="wrap">
+    <h2 data-zh="Mac 和 PC 分别能做什么">What you get with a Mac, and with a PC</h2>
+    <p class="lead" data-zh="Moordesk 用电脑自带的远程功能：Mac 上是“屏幕共享”，PC 上是“远程桌面”。两边能做的事不完全一样。">Moordesk speaks to what the computer already has: Screen Sharing on a Mac, Remote Desktop on a PC. The two do not offer the same things.</p>
+    <table>
+      <thead><tr><td></td><th scope="col">Mac</th><th scope="col">PC</th></tr></thead>
+      <tbody id="table"></tbody>
+    </table>
+    <p class="small" data-zh="“高性能”指 macOS 屏幕共享的高性能模式，需要 Mac 支持。具体功能取决于电脑的系统版本。">High Performance is the macOS Screen Sharing mode of that name, on Macs that offer it. What is available depends on the version the computer runs.</p>
+  </div>
+</section>
+
+<section class="band connect" id="connect">
+  <div class="wrap">
+    <h2 data-zh="打开一个开关，就能连上">Turn on one switch, then connect</h2>
+    <div class="switches">
+      <div><h3 data-zh="在 Mac 上">On a Mac</h3><p data-zh="系统设置 › 通用 › 共享，打开“屏幕共享”。">System Settings › General › Sharing, then turn on Screen Sharing.</p></div>
+      <div><h3 data-zh="在 PC 上">On a PC</h3><p data-zh="设置 › 系统 › 远程桌面，打开开关。Windows 家庭版不能被远程桌面连接。">Settings › System › Remote Desktop, then turn it on. Windows Home can’t be connected to this way.</p></div>
+      <div><h3 data-zh="在 iPhone 或 iPad 上">On the iPhone or iPad</h3><p data-zh="同一网络里的电脑会自动出现。选中它，输入你平时登录那台电脑的账号，就能开始控制。">Computers on the same network appear on their own. Pick one, sign in with the account you use on that computer, and take control.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="questions">
+  <div class="wrap two ask">
+    <h2 data-zh="常见问题">Questions</h2>
+    <div>
+      <details open><summary data-zh="画面会经过你们的服务器吗？">Does my screen pass through your servers?</summary><p data-zh="不会。App 直接连接你填的电脑地址，不需要注册 Moordesk 账号，也没有追踪。">No. The app connects straight to the address of your computer. There is no Moordesk account and no tracking.</p></details>
+      <details><summary data-zh="不在家也能连吗？">Can I connect when I’m away from home?</summary><p data-zh="可以，只要设备能访问到那台电脑，比如用 Tailscale 或其他 VPN。一台电脑可以同时保存本地、Tailscale 和互联网地址。">Yes, as long as your device can reach the computer, for example over Tailscale or another VPN. One computer can keep its local, Tailscale and internet addresses side by side.</p></details>
+      <details><summary data-zh="怎么知道连的是我自己的电脑？">How do I know it’s really my computer?</summary><p data-zh="如果电脑的密钥或证书和上次不同，Moordesk 会先提醒你，再由你决定要不要连接。">If the computer’s key or certificate differs from last time, Moordesk warns you and leaves the decision to you.</p></details>
+      <details><summary data-zh="能只看不动吗？">Can I watch without touching anything?</summary><p data-zh="连接 Mac 时可以选“只看”，需要时再点“开始控制”。">With a Mac, choose Watch Only. Tap Take Control when you need to step in.</p></details>
+      <details><summary data-zh="网络不好时怎么办？">What if the network is poor?</summary><p data-zh="可以降低画质、打开低延迟模式。调试面板会显示帧率、延迟和带宽，并把延迟拆成电脑、网络和本机三部分。">Lower the quality or turn on Low Latency. The debug panel shows frame rate, latency and bandwidth, and splits the latency between the computer, the network and your device.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band get" id="get">
+  <div class="wrap">
+    <h2 data-zh="获取 Moordesk">Get Moordesk</h2>
+    <ul id="builds"></ul>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap"><span>Moordesk</span><span data-zh="界面支持 50 种语言">The app speaks 50 languages</span><span data-zh="Mac、iPhone、iPad 是 Apple Inc. 的商标，Windows 是 Microsoft 的商标。">Mac, iPhone and iPad are trademarks of Apple Inc. Windows is a trademark of Microsoft.</span></div></footer>
+
+<script src="devices.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
