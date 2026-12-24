@@ -11,8 +11,8 @@
 <meta property="og:image" content="https://okayfine996.github.io/moordesk/share.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B3138">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="preload" href="nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/national-park-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="page.css">
 <link rel="stylesheet" href="devices.css">
 </head>
@@ -44,27 +44,28 @@
       <svg class="cable" viewBox="0 0 100 115" aria-hidden="true"><path d="M86 48C100 66 102 92 77 88"/></svg>
       <div class="ipad"><div class="cq" id="heroDeck"></div></div>
     </div>
-    <p class="note" data-zh="可以点 iPad 上的按键，字会打到显示器里。画面为按 App 界面绘制的示意。">Press the keys on the iPad and they type on the monitor. Pictures on this page are drawn from the app’s own interface.</p>
+    <p class="note" data-zh="可以点 iPad 上的按键，字会打到显示器里。这两块屏幕是照着 App 画的示意。">Press the keys on the iPad and they type on the monitor. These two screens are drawn after the app.</p>
   </div>
 </section>
 
 <section class="band ways">
   <div class="wrap">
     <h2 data-zh="有没有显示器，都能用">With a monitor, or without one</h2>
-    <div class="two">
-      <div class="phones" aria-hidden="true">
-        <div class="phone"><div class="cq" id="phoneHome"></div></div>
-        <div class="phone"><div class="cq" id="phoneSession"></div></div>
+    <div class="stack">
+      <div class="shots">
+        <figure class="tablet"><img data-shot="ipad" src="img/ipad-en.webp" width="2000" height="1379" loading="lazy" decoding="async" alt="The Mac filling an iPad, with the row of controls at the top" data-alt-zh="Mac 画面铺满 iPad，顶部是一排控制按钮"></figure>
+        <figure class="phone"><img data-shot="phone-mouse" src="img/phone-mouse-en.webp" width="804" height="1748" loading="lazy" decoding="async" alt="The iPhone in a session: the Mac on top, a trackpad, scroll strip and mouse buttons below" data-alt-zh="iPhone 控制中：上面是 Mac 画面，下面是触控板、滚动条和鼠标按键"></figure>
+        <figure class="phone"><img data-shot="phone-shortcuts" src="img/phone-shortcuts-en.webp" width="804" height="1748" loading="lazy" decoding="async" alt="The Shortcuts tab, with buttons such as Copy, Paste, Switch Apps and Screenshot" data-alt-zh="快捷键页，有拷贝、粘贴、切换应用、截屏等按钮"></figure>
       </div>
       <dl>
-        <dt data-zh="只带手机">Just the phone</dt>
-        <dd data-zh="竖着拿，上面是电脑画面，下面是触控板、滚动条和左右键。拖动有单独的按钮，一根手指就够。">Held upright, the computer is on top and a trackpad, a scroll strip and mouse buttons are below. Dragging has its own button, so one finger is enough.</dd>
-        <dt data-zh="接上显示器">Plugged into a monitor</dt>
-        <dd data-zh="画面按显示器自己的分辨率铺满，Mac 支持时使用 HiDPI。">The picture fills it at the monitor’s own resolution, in HiDPI where the Mac supports it.</dd>
-        <dt data-zh="iPad 当键盘">iPad as the keyboard</dt>
-        <dd data-zh="按键位置和 MacBook 一样，下方居中是触控板。也可以收起触控板，让键盘占满。">Keys sit where they do on a MacBook, with the trackpad centred below. Hide the trackpad and the keys take the whole screen.</dd>
-        <dt data-zh="用自己的键盘鼠标">Your own keyboard and mouse</dt>
-        <dd data-zh="外接键盘和鼠标照常使用，还能自定义快捷键和按键映射。">Hardware keyboards and mice work too, with your own shortcuts and key mappings.</dd>
+        <div><dt data-zh="只带手机">Just the phone</dt>
+        <dd data-zh="竖着拿，上面是电脑画面，下面是触控板、滚动条和左右键。拖动有单独的按钮，一根手指就够。">Held upright, the computer is on top and a trackpad, a scroll strip and mouse buttons are below. Dragging has its own button, so one finger is enough.</dd></div>
+        <div><dt data-zh="接上显示器">Plugged into a monitor</dt>
+        <dd data-zh="画面按显示器自己的分辨率铺满，Mac 支持时使用 HiDPI。">The picture fills it at the monitor’s own resolution, in HiDPI where the Mac supports it.</dd></div>
+        <div><dt data-zh="iPad 当键盘">iPad as the keyboard</dt>
+        <dd data-zh="按键位置和 MacBook 一样，下方居中是触控板。也可以收起触控板，让键盘占满。">Keys sit where they do on a MacBook, with the trackpad centred below. Hide the trackpad and the keys take the whole screen.</dd></div>
+        <div><dt data-zh="用自己的键盘鼠标">Your own keyboard and mouse</dt>
+        <dd data-zh="外接键盘和鼠标照常使用，还能自定义快捷键和按键映射。">Hardware keyboards and mice work too, with your own shortcuts and key mappings.</dd></div>
       </dl>
     </div>
   </div>
@@ -95,12 +96,15 @@
 
 <section class="band connect" id="connect">
   <div class="wrap">
+    <div>
     <h2 data-zh="打开一个开关，就能连上">Turn on one switch, then connect</h2>
     <div class="switches">
       <div><h3 data-zh="在 Mac 上">On a Mac</h3><p data-zh="系统设置 › 通用 › 共享，打开“屏幕共享”。">System Settings › General › Sharing, then turn on Screen Sharing.</p></div>
       <div><h3 data-zh="在 PC 上">On a PC</h3><p data-zh="设置 › 系统 › 远程桌面，打开开关。Windows 家庭版不能被远程桌面连接。">Settings › System › Remote Desktop, then turn it on. Windows Home can’t be connected to this way.</p></div>
       <div><h3 data-zh="在 iPhone 或 iPad 上">On the iPhone or iPad</h3><p data-zh="同一网络里的电脑会自动出现。选中它，输入你平时登录那台电脑的账号，就能开始控制。">Computers on the same network appear on their own. Pick one, sign in with the account you use on that computer, and take control.</p></div>
     </div>
+    </div>
+    <figure class="phone"><img data-shot="phone-home" src="img/phone-home-en.webp" width="804" height="1748" loading="lazy" decoding="async" alt="My Computers on the iPhone: a Mac mini, online, with Control and Watch Only buttons" data-alt-zh="iPhone 上的“我的电脑”：一台在线的 Mac mini，有“控制”和“只看”按钮"></figure>
   </div>
 </section>
 
@@ -125,7 +129,7 @@
 </section>
 </main>
 
-<footer class="band"><div class="wrap"><span>Moordesk</span><span data-zh="界面支持 50 种语言">The app speaks 50 languages</span><span data-zh="Mac、iPhone、iPad 是 Apple Inc. 的商标，Windows 是 Microsoft 的商标。">Mac, iPhone and iPad are trademarks of Apple Inc. Windows is a trademark of Microsoft.</span></div></footer>
+<footer class="band"><div class="wrap"><span>Moordesk</span><span data-zh="App 提供 51 种语言和地区版本">The app comes in 51 languages and regional variants</span><span data-zh="Mac、iPhone、iPad 是 Apple Inc. 的商标，Windows 是 Microsoft 的商标。">Mac, iPhone and iPad are trademarks of Apple Inc. Windows is a trademark of Microsoft.</span></div></footer>
 
 <script src="devices.js"></script>
 <script src="page.js"></script>

@@ -12,7 +12,7 @@ const svg = name => `<svg viewBox="0 0 24 24" aria-hidden="true">${icon[name]}</
 const tabNames = { mouse: ['Mouse', '鼠标'], keyboard: ['Keyboard', '键盘'], shortcuts: ['Shortcuts', '快捷键'], more: ['More', '更多'] }
 
 const deskHTML = (t, os = 'mac') => `<div class="desk" data-os="${os}">
-<i class="menu"><b>${t('Notes', '备忘录')}</b><span>${t('File', '文件')}</span><span>${t('Edit', '编辑')}</span><span>${t('View', '显示')}</span><span>9:41</span></i>
+<i class="menu"><b>${t('Notes', '便签')}</b><span>${t('File', '文件')}</span><span>${t('Edit', '编辑')}</span><span>${t('View', '显示')}</span><span>9:41</span></i>
 <i class="win code"><span class="bar"><u></u><u></u><u></u><b>tide.py</b></span><pre><s>def</s> <em>next_tide</em>(port, now):
     table = load(port)
     <s>for</s> tide <s>in</s> table:
@@ -20,8 +20,8 @@ const deskHTML = (t, os = 'mac') => `<div class="desk" data-os="${os}">
             <s>return</s> tide
 
 print(<em>next_tide</em>("harbor", now()))</pre></i>
-<i class="win text"><span class="bar"><u></u><u></u><u></u><b>${t('Notes', '备忘录')}</b></span><h5>${t('Before Friday', '周五之前')}</h5><p class="caret">${t('Send the drawings\nBook the 9:20 ferry\n', '把图纸发出去\n订 9:20 的船票\n')}</p></i>
-<i class="dock">${['#2f7fd0', '#f4eedf', '#17232b', '#ffb23e', '#5fae8b', '#d9644f', '#7a6bb8'].map(c => `<u style="background:${c}"></u>`).join('')}</i>
+<i class="win text"><span class="bar"><u></u><u></u><u></u><b>${t('Notes', '便签')}</b></span><h5>${t('Before Friday', '周五之前')}</h5><p class="caret">${t('Send the drawings\nBook the 9:20 ferry\n', '把图纸发出去\n订 9:20 的船票\n')}</p></i>
+<i class="dock">${['#e08a00', '#0b3138', '#2f7f8c', '#2ea56f', '#d0553f', '#55696b'].map(c => `<u style="background:${c}"></u>`).join('')}</i>
 <i class="arrow"><svg viewBox="0 0 12 18"><path d="M1 1v13l3.200-3 2.300 5.500 2.300-1L6.500 10H11z" fill="#111" stroke="#fff"/></svg></i></div>`
 
 // The key positions of a MacBook, as in DeckKey.laptopRows: [label, units, what it types]
@@ -42,16 +42,6 @@ const keysHTML = () => `<div class="keys" aria-hidden="true">${keyRows.map(row =
 
 const deckHTML = t => `<div class="deck"><div class="title"><span class="ic">${svg('display')}</span><span>${t('On the external display', '画面在外接显示器上')}</span>${
   ['keyboard', 'shortcuts', 'more'].map(n => `<span class="ic">${svg(n)}</span>`).join('')}<span class="ic end">${svg('power')}</span></div>${keysHTML()}<div class="pad"></div></div>`
-
-const homeHTML = t => `<div class="scr home"><h4>${t('My Computers', '我的电脑')}</h4>
-<div class="tile"><div class="shot">${deskHTML(t)}</div><div class="n"><span><b>Mac mini</b><small>${t('Connected 12 min. ago', '12分钟前连接过')}</small></span><em>● ${t('Online', '在线')}</em></div>
-<div class="b"><u><span>${t('Control', '控制')}</span></u><u><span>${t('Watch Only', '只看')}</span></u></div></div>
-<div class="tile s"><div class="shot">${deskHTML(t, 'pc')}</div><span><b>${t('Studio PC', '工作室 PC')}</b><em>● ${t('Online', '在线')}</em></span></div></div>`
-
-const sessionHTML = t => `<div class="scr sess"><div class="h"><b>Mac mini</b><span>${t('Leave', '断开')}</span></div><div class="shot">${deskHTML(t)}</div>
-<div class="m"><div><b>${t('Slide to move the pointer', '滑动移动鼠标')}</b><small>${t('Tap to click, tap with two fingers to right-click', '点一下是单击，双指点一下是右键')}</small></div><div></div></div>
-<div class="b">${[t('Left Button', '左键'), t('Drag', '拖动'), t('Right Button', '右键')].map(n => `<u><span>${n}</span></u>`).join('')}</div>
-<div class="tabs">${Object.entries(tabNames).map(([n, names]) => `<span>${svg(n)}<small>${t(...names)}</small></span>`).join('')}</div></div>`
 
 // Types a pressed key into the note on the given desktop.
 function typeInto(deck, desk) {

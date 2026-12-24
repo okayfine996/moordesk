@@ -9,7 +9,7 @@
   ]
   const yes = ['Yes', '支持'], no = ['No', '不支持'], high = ['With High Performance', '高性能模式下支持']
   const table = [
-    [['Matches your screen’s resolution', '分辨率匹配你的屏幕'], yes, yes],
+    [['Matches your screen’s resolution', '分辨率匹配你的屏幕'], high, yes],
     [['Copy on one side, paste on the other', '一边拷贝，另一边粘贴'], yes, yes],
     [['The computer’s sound', '播放电脑声音'], high, yes],
     [['HDR', 'HDR 画面'], high, no],
@@ -25,6 +25,8 @@
   let zh = stored ? stored === 'zh' : /^zh/i.test(navigator.language)
   const t = (en, cn) => zh ? cn : en
   const texts = [...document.querySelectorAll('[data-zh]')].map(el => [el, el.innerHTML, el.dataset.zh])
+
+  const shots = [...document.querySelectorAll('[data-shot]')].map(img => [img, img.alt])
 
   // The demo of the floating controls
   const demo = { os: 'mac', open: true, tab: 'shortcuts', at: null, fx: '', meter: false, watch: false, off: false }
@@ -145,8 +147,10 @@
     $('heroDesk').innerHTML = deskHTML(t)
     $('heroDeck').innerHTML = deckHTML(t)
     $('demoKeys').innerHTML = `<div class="deck">${keysHTML()}</div>`
-    $('phoneHome').innerHTML = homeHTML(t)
-    $('phoneSession').innerHTML = sessionHTML(t)
+    for (const [img, en] of shots) {
+      img.src = `img/${img.dataset.shot}-${zh ? 'zh' : 'en'}.webp`
+      img.alt = zh ? img.dataset.altZh : en
+    }
     $('table').innerHTML = table.map(([name, ...cells]) => `<tr><th scope="row">${t(...name)}</th>${cells.map(c => `<td${c === no ? ' class="no"' : ''}>${t(...c)}</td>`).join('')}</tr>`).join('')
     $('builds').innerHTML = builds.map(b => `<li><h3>${t(...b.name)}</h3><p>${t(...b.needs)}</p>${b.url ? `<a class="main" href="${b.url}">${t(...b.button)}</a>` : `<p>${t(...b.state)}</p>`}</li>`).join('')
     drawDemo()
