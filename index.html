@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Moordesk</title>
-<meta name="description" content="See and control your Mac or PC from an iPhone or iPad. Plug in a monitor and the computer fills it.">
+<meta name="description" content="See and control your Mac or PC from an iPhone or iPad. Plug in a monitor and the computer fills it. Free, with no account and no server in between.">
 <meta property="og:title" content="Moordesk">
 <meta property="og:description" content="Your desk, moored to any screen.">
 <meta property="og:type" content="website">
@@ -22,6 +22,7 @@
 <header class="band top">
   <nav aria-label="Moordesk">
     <a class="lockup" href="#main"><svg viewBox="0 0 74 64" aria-hidden="true"><rect width="16" height="64" rx="8"/><rect x="58" width="16" height="64" rx="8"/><path d="M8 8C19 32 27 42 37 42S55 32 66 8"/></svg>Moordesk</a>
+    <a class="opt" href="#scenes" data-zh="场景">Where it helps</a>
     <a class="opt" href="#controls" data-zh="操作">Controls</a>
     <a class="opt" href="#mac-pc" data-zh="Mac 与 PC">Mac and PC</a>
     <a class="opt" href="#connect" data-zh="怎么连接">Connect</a>
@@ -32,12 +33,23 @@
 
 <main id="main">
 <section class="band hero">
+  <svg class="quay" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path fill="#2f6f76" d="M0 92c180-66 330-50 540 4 200 52 340 40 540-14 190-50 370-52 520-18v90H0z"/>
+    <path fill="#256069" d="M0 128c240-40 430-10 650 8 300 24 640 0 950-34v60H0z"/>
+    <path fill="#194f59" d="M0 152h1600v268H0z"/>
+    <path stroke="#f0b36a" stroke-width="5" stroke-linecap="round" opacity=".55" d="M690 170h230M740 188h120M650 206h90M800 214h160M300 196h110M1180 192h140M1060 226h90"/>
+    <path fill="#0a2a31" d="M0 316h1600v104H0z"/><path fill="#123a42" d="M0 316h1600v10H0z"/>
+    <path d="M66 214C300 310 1300 310 1534 214" fill="none" stroke="#FFB23E" stroke-width="16" stroke-linecap="round"/>
+    <path fill="#061A1F" d="M34 196a32 32 0 0 1 64 0v224H34zM1502 196a32 32 0 0 1 64 0v224h-64z"/>
+    <path stroke="#2a5f69" stroke-width="6" stroke-linecap="round" d="M88 196v224M1556 196v224"/>
+    <path stroke="#FFB23E" stroke-width="13" stroke-linecap="round" d="M36 222h60M36 240h60M1504 222h60M1504 240h60"/>
+  </svg>
   <div class="wrap">
     <div class="say">
       <h1 data-zh="把你的桌面，&lt;br>停泊到任何屏幕。">Your desk, moored to any screen.</h1>
       <p data-zh="用 iPhone 或 iPad 查看并控制你的 Mac 或 PC。接上显示器，电脑画面就会铺满它，手里的设备则变成键盘和触控板。">See and control your Mac or PC from an iPhone or iPad. Plug in a monitor and the computer fills it, while the device in your hands becomes the keyboard and trackpad.</p>
       <p class="go"><a class="main" href="#get" data-zh="获取 Moordesk">Get Moordesk</a><a class="quiet" href="#controls" data-zh="在网页上试试">Try the controls</a></p>
-      <p class="small" data-zh="电脑上不用装别的软件。">Nothing to install on the computer.</p>
+      <p class="small" data-zh="免费，不用注册账号，电脑上也不用装别的软件。">Free, with no account to create and nothing to install on the computer.</p>
     </div>
     <div class="art">
       <div class="monitor"><div class="cq" id="heroDesk"></div></div>
@@ -45,6 +57,20 @@
       <div class="ipad"><div class="cq" id="heroDeck"></div></div>
     </div>
     <p class="note" data-zh="可以点 iPad 上的按键，字会打到显示器里。这两块屏幕是照着 App 画的示意。">Press the keys on the iPad and they type on the monitor. These two screens are drawn after the app.</p>
+  </div>
+</section>
+
+<section class="band scenes" id="scenes">
+  <div class="wrap">
+    <h2 data-zh="电脑留在原处，&lt;br>你去哪都能用">The computer stays put. You don’t have to.</h2>
+    <div class="places">
+      <article><img src="img/scene-travel.svg" width="640" height="560" loading="lazy" decoding="async" alt="A hotel desk at night: an iPad with a keyboard on it, plugged into a monitor that shows a Mac" data-alt-zh="夜里的酒店书桌：iPad 显示着键盘，连着的显示器上是 Mac 画面">
+        <div><h3 data-zh="出差只带 iPad">Travel with just the iPad</h3><p data-zh="到了酒店接上显示器，用的还是家里那台 Mac，文件和窗口都在原来的位置。">Plug it into a monitor at the hotel and you are back on the Mac at home, with every file and window where you left it.</p><p class="small" data-zh="不在同一网络时，需要 Tailscale 或其他 VPN。">Away from your network you need Tailscale or another VPN.</p></div></article>
+      <article><img src="img/scene-sofa.svg" width="640" height="560" loading="lazy" decoding="async" alt="A phone in the living room controls the computer that stands on a desk in the next room" data-alt-zh="客厅里的手机正在控制隔壁房间书桌上的电脑">
+        <div><h3 data-zh="窝在沙发上也能处理">Fix it from the sofa</h3><p data-zh="看一眼导出好了没有，改个错字，再点一下发送。电脑在书房，你不用起身。">See whether the export is done, correct a typo, press Send. The computer is in the study and you can stay where you are.</p></div></article>
+      <article><img src="img/scene-meeting.svg" width="640" height="560" loading="lazy" decoding="async" alt="A meeting room: a phone on the table is plugged into the large display, which shows a computer" data-alt-zh="会议室：桌上的手机连着大屏幕，屏幕上是电脑画面">
+        <div><h3 data-zh="带着手机去开会">Walk into the meeting with a phone</h3><p data-zh="手机接上会议室的大屏，直接打开工位电脑里的文件，不用抱着笔记本，也不用提前拷贝。">Plug it into the big screen and open the file on the computer at your desk. No laptop to carry, nothing to copy beforehand.</p></div></article>
+    </div>
   </div>
 </section>
 
@@ -82,6 +108,23 @@
   </div>
 </section>
 
+<section class="band direct" id="privacy">
+  <div class="wrap">
+    <h2 data-zh="直接连到你的电脑，&lt;br>不经过我们">Straight to your computer, not through us</h2>
+    <svg viewBox="0 0 1240 230" role="img" aria-label="A line runs from the phone straight to the computer" data-label-zh="一条线从手机直接连到电脑">
+      <path d="M96 92C380 250 760 250 1010 100" fill="none" stroke="#0B3138" stroke-width="14" stroke-linecap="round"/>
+      <rect x="30" y="8" width="104" height="206" rx="20" fill="#061A1F"/><rect x="38" y="16" width="88" height="190" rx="13" fill="#144149"/><rect x="38" y="42" width="88" height="54" fill="#6fa9a3"/><rect x="46" y="106" width="72" height="58" rx="8" fill="#2A535B"/><path stroke="#F4EEDF" stroke-width="12" stroke-linecap="round" d="M56 184h.1M82 184h.1M108 184h.1"/>
+      <path fill="#0a252b" d="M1068 176h44v34h-44zM1036 206h108v8h-108z"/><rect x="950" y="8" width="280" height="172" rx="12" fill="#061A1F"/><rect x="959" y="17" width="262" height="154" rx="5" fill="#6fa9a3"/><rect x="982" y="40" width="126" height="86" rx="5" fill="#17232b"/><rect x="1088" y="62" width="110" height="78" rx="5" fill="#fffdf7"/>
+    </svg>
+    <dl>
+      <div><dt data-zh="没有中转服务器">No Moordesk server</dt><dd data-zh="画面、按键和文件只在你的设备和电脑之间传输。">The picture, your keystrokes and your files travel between your device and your computer.</dd></div>
+      <div><dt data-zh="没有账号">No account</dt><dd data-zh="打开就能用，登录的是你自己的电脑。">Open the app and start. The only sign-in is the one to your own computer.</dd></div>
+      <div><dt data-zh="没有追踪">No tracking</dt><dd data-zh="没有广告，没有统计分析，也不收集你的数据。">No ads, no analytics, and no data collected about you.</dd></div>
+      <div><dt data-zh="免费">Free</dt><dd data-zh="连接 Mac 和 PC 都不收费。">Connecting to a Mac or a PC costs nothing.</dd></div>
+    </dl>
+  </div>
+</section>
+
 <section class="band" id="mac-pc">
   <div class="wrap">
     <h2 data-zh="Mac 和 PC 分别能做什么">What you get with a Mac, and with a PC</h2>
@@ -112,8 +155,7 @@
   <div class="wrap two ask">
     <h2 data-zh="常见问题">Questions</h2>
     <div>
-      <details open><summary data-zh="画面会经过你们的服务器吗？">Does my screen pass through your servers?</summary><p data-zh="不会。App 直接连接你填的电脑地址，不需要注册 Moordesk 账号，也没有追踪。">No. The app connects straight to the address of your computer. There is no Moordesk account and no tracking.</p></details>
-      <details><summary data-zh="不在家也能连吗？">Can I connect when I’m away from home?</summary><p data-zh="可以，只要设备能访问到那台电脑，比如用 Tailscale 或其他 VPN。一台电脑可以同时保存本地、Tailscale 和互联网地址。">Yes, as long as your device can reach the computer, for example over Tailscale or another VPN. One computer can keep its local, Tailscale and internet addresses side by side.</p></details>
+      <details open><summary data-zh="不在家也能连吗？">Can I connect when I’m away from home?</summary><p data-zh="可以，只要设备能访问到那台电脑，比如用 Tailscale 或其他 VPN。一台电脑可以同时保存本地、Tailscale 和互联网地址。">Yes, as long as your device can reach the computer, for example over Tailscale or another VPN. One computer can keep its local, Tailscale and internet addresses side by side.</p></details>
       <details><summary data-zh="怎么知道连的是我自己的电脑？">How do I know it’s really my computer?</summary><p data-zh="如果电脑的密钥或证书和上次不同，Moordesk 会先提醒你，再由你决定要不要连接。">If the computer’s key or certificate differs from last time, Moordesk warns you and leaves the decision to you.</p></details>
       <details><summary data-zh="能只看不动吗？">Can I watch without touching anything?</summary><p data-zh="连接 Mac 时可以选“只看”，需要时再点“开始控制”。">With a Mac, choose Watch Only. Tap Take Control when you need to step in.</p></details>
       <details><summary data-zh="网络不好时怎么办？">What if the network is poor?</summary><p data-zh="可以降低画质、打开低延迟模式。调试面板会显示帧率、延迟和带宽，并把延迟拆成电脑、网络和本机三部分。">Lower the quality or turn on Low Latency. The debug panel shows frame rate, latency and bandwidth, and splits the latency between the computer, the network and your device.</p></details>

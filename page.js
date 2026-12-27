@@ -26,7 +26,9 @@
   const t = (en, cn) => zh ? cn : en
   const texts = [...document.querySelectorAll('[data-zh]')].map(el => [el, el.innerHTML, el.dataset.zh])
 
-  const shots = [...document.querySelectorAll('[data-shot]')].map(img => [img, img.alt])
+  const shots = [...document.querySelectorAll('[data-shot]')]
+  const alts = [...document.querySelectorAll('[data-alt-zh]')].map(img => [img, img.alt])
+  const labels = [...document.querySelectorAll('[data-label-zh]')].map(el => [el, el.getAttribute('aria-label')])
 
   // The demo of the floating controls
   const demo = { os: 'mac', open: true, tab: 'shortcuts', at: null, fx: '', meter: false, watch: false, off: false }
@@ -147,10 +149,9 @@
     $('heroDesk').innerHTML = deskHTML(t)
     $('heroDeck').innerHTML = deckHTML(t)
     $('demoKeys').innerHTML = `<div class="deck">${keysHTML()}</div>`
-    for (const [img, en] of shots) {
-      img.src = `img/${img.dataset.shot}-${zh ? 'zh' : 'en'}.webp`
-      img.alt = zh ? img.dataset.altZh : en
-    }
+    for (const img of shots) img.src = `img/${img.dataset.shot}-${zh ? 'zh' : 'en'}.webp`
+    for (const [img, en] of alts) img.alt = zh ? img.dataset.altZh : en
+    for (const [el, en] of labels) el.setAttribute('aria-label', zh ? el.dataset.labelZh : en)
     $('table').innerHTML = table.map(([name, ...cells]) => `<tr><th scope="row">${t(...name)}</th>${cells.map(c => `<td${c === no ? ' class="no"' : ''}>${t(...c)}</td>`).join('')}</tr>`).join('')
     $('builds').innerHTML = builds.map(b => `<li><h3>${t(...b.name)}</h3><p>${t(...b.needs)}</p>${b.url ? `<a class="main" href="${b.url}">${t(...b.button)}</a>` : `<p>${t(...b.state)}</p>`}</li>`).join('')
     drawDemo()
